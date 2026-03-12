@@ -1,0 +1,10 @@
+<app-start-page
+  *ngIf="gameState === 'start'"
+  (startGame)="onStartGame($event)">
+</app-start-page>
+
+<app-game-board
+  *ngIf="gameState === 'playing'"
+  [players]="players"
+  (backToMenu)="onBackToMenu()">
+</app-game-board>

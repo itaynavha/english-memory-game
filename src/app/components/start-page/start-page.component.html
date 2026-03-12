@@ -1,0 +1,46 @@
+<div class="start-container">
+  <div class="logo">🃏</div>
+  <h1 class="title">Word Memory Game</h1>
+  <h2 class="subtitle">משחק זיכרון מילים</h2>
+  <p class="desc">Match English words with their Hebrew translations!</p>
+
+  <div class="card-box">
+    <h3>How many players?</h3>
+    <div class="player-count-btns">
+      <button
+        [class.active]="playerCount === 1"
+        (click)="setPlayerCount(1)">1 Player</button>
+      <button
+        [class.active]="playerCount === 2"
+        (click)="setPlayerCount(2)">2 Players</button>
+    </div>
+
+    <div class="name-inputs">
+      <div class="name-row" *ngFor="let i of [0,1].slice(0, playerCount)">
+        <label>{{ i === 0 ? '👤 Player 1 Name' : '👥 Player 2 Name' }}</label>
+        <input
+          type="text"
+          [(ngModel)]="playerNames[i]"
+          [placeholder]="i === 0 ? 'Enter your name...' : 'Enter player 2 name...'"
+          maxlength="20"
+          (keyup.enter)="onStart()"
+        />
+      </div>
+    </div>
+
+    <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+    <button class="start-btn" (click)="onStart()">
+      🚀 Start Game!
+    </button>
+  </div>
+
+  <div class="rules">
+    <h4>How to play:</h4>
+    <ul>
+      <li>Flip two cards each turn</li>
+      <li>Match the English word with its Hebrew translation</li>
+      <li>The player with the most matches wins!</li>
+    </ul>
+  </div>
+</div>

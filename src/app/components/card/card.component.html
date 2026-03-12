@@ -1,0 +1,16 @@
+<div
+  class="card-wrapper"
+  [class.flipped]="card.isFlipped || card.isMatched"
+  [class.matched]="card.isMatched"
+  [class.disabled]="card.isMatched"
+  (click)="onClick()">
+  <div class="card-inner">
+    <div class="card-front">
+      <span class="question-mark">?</span>
+    </div>
+    <div class="card-back" [class.hebrew]="card.language === 'hebrew'">
+      <span class="card-text">{{ card.text }}</span>
+      <span class="lang-badge">{{ card.language === 'english' ? 'EN' : 'HE' }}</span>
+    </div>
+  </div>
+</div>

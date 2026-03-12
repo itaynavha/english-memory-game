@@ -1,0 +1,67 @@
+<!-- Game Over Screen -->
+<div class="game-over-overlay" *ngIf="gameOver">
+  <div class="game-over-box">
+    <div class="trophy" *ngIf="!isTie">🏆</div>
+    <div class="trophy" *ngIf="isTie">🤝</div>
+    <h2 *ngIf="!isTie && winner">{{ winner.name }} Wins!</h2>
+    <h2 *ngIf="isTie">It's a Tie!</h2>
+    <p *ngIf="players.length === 1">You matched all {{ totalPairs }} pairs!</p>
+
+    <div class="final-scores">
+      <div class="score-card" *ngFor="let p of players">
+        <div class="player-avatar">{{ p.name[0].toUpperCase() }}</div>
+        <div class="player-info">
+          <span class="player-name">{{ p.name }}</span>
+          <span class="player-matches">{{ p.matches }} matches · {{ p.score }} pts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-over-btns">
+      <button class="play-again-btn" (click)="onPlayAgain()">🔄 Play Again</button>
+      <button class="menu-btn" (click)="onBackToMenu()">🏠 Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header Bar -->
+<div class="game-header">
+  <button class="back-btn" (click)="onBackToMenu()">← Menu</button>
+  <div class="progress-info">
+    <span class="pairs-label">Pairs: {{ matchedPairs }} / {{ totalPairs }}</span>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(matchedPairs / totalPairs) * 100"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Player Score Bar -->
+<div class="scoreboard">
+  <div
+    class="player-score-card"
+    *ngFor="let p of players; let i = index"
+    [class.active]="i === currentPlayerIndex && !gameOver">
+    <div class="player-avatar-small">{{ p.name[0].toUpperCase() }}</div>
+    <div class="player-score-info">
+      <span class="p-name">{{ p.name }}</span>
+      <span class="p-score">{{ p.matches }} ⭐</span>
+    </div>
+    <div class="turn-arrow" *ngIf="i === currentPlayerIndex && !gameOver">▶</div>
+  </div>
+</div>
+
+<!-- Turn Feedback -->
+<div class="feedback-bar" [class.match]="showMatch" [class.miss]="showMiss">
+  <span *ngIf="showMatch">✅ Great match, {{ currentPlayer.name }}!</span>
+  <span *ngIf="showMiss">❌ Not a match! {{ players.length > 1 ? 'Next player\'s turn!' : 'Try again!' }}</span>
+  <span *ngIf="!showMatch && !showMiss">{{ currentPlayer.name }}'s turn — flip two cards!</span>
+</div>
+
+<!-- Cards Grid -->
+<div class="cards-grid">
+  <app-card
+    *ngFor="let card of cards"
+    [card]="card"
+    (cardClick)="onCardClick($event)">
+  </app-card>
+</div>
